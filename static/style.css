@@ -1,0 +1,254 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #faf9f5;
+    color: #333;
+}
+
+.dashboard {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+header {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    color: #d97757;
+    margin-bottom: 16px;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+}
+
+.tab-btn {
+    padding: 12px 24px;
+    border: none;
+    background: #f5f5f5;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tab-btn.active {
+    background: #d97757;
+    color: white;
+}
+
+.main-content {
+    display: flex;
+    gap: 24px;
+    min-height: 600px;
+}
+
+.sidebar {
+    width: 300px;
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.sidebar h3 {
+    color: #d97757;
+    margin-bottom: 16px;
+}
+
+.customer-search {
+    margin-bottom: 16px;
+}
+
+.customer-search input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.customer-card {
+    background: #f9f9f9;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.customer-card:hover {
+    background: #d97757;
+    color: white;
+    transform: translateY(-1px);
+}
+
+.customer-card h4 {
+    margin-bottom: 4px;
+}
+
+.customer-card p {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.usage {
+    font-size: 12px;
+    font-weight: 600;
+    color: #d97757;
+}
+
+.customer-card:hover .usage {
+    color: white;
+}
+
+.content-area {
+    flex: 1;
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.form-section {
+    max-width: 600px;
+    margin-bottom: 32px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.primary-btn {
+    background: #d97757;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.2s;
+}
+
+.primary-btn:hover {
+    background: #c06642;
+    transform: translateY(-1px);
+}
+
+.secondary-btn {
+    background: #f5f5f5;
+    color: #333;
+    border: 1px solid #ddd;
+    padding: 12px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-left: 8px;
+    transition: all 0.2s;
+}
+
+.secondary-btn:hover {
+    background: #e5e5e5;
+}
+
+.results-section {
+    margin-top: 32px;
+}
+
+.loading {
+    text-align: center;
+    padding: 48px;
+}
+
+.spinner {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #d97757;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 16px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.hidden {
+    display: none;
+}
+
+.proposal-output {
+    background: #f9f9f9;
+    border-radius: 8px;
+    padding: 24px;
+    margin-top: 16px;
+}
+
+.proposal-output h3 {
+    color: #d97757;
+    margin-bottom: 16px;
+}
+
+.proposal-output pre {
+    white-space: pre-wrap;
+    font-family: Georgia, serif;
+    line-height: 1.6;
+    color: #333;
+}
+
+.actions {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #ddd;
+}
+
+.customer-details {
+    max-width: 600px;
+}
+
+.customer-details h3 {
+    color: #d97757;
+    margin-bottom: 16px;
+}
+
+.customer-details h4 {
+    margin: 16px 0 8px 0;
+    color: #555;
+}
+
+.customer-details ul {
+    margin-left: 20px;
+}

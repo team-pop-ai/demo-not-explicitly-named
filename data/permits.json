@@ -1,0 +1,71 @@
+[
+  {
+    "jurisdiction": "San Diego",
+    "state": "CA",
+    "base_fee": 200,
+    "per_kw_fee": 15,
+    "required_forms": [
+      "Building Permit Application",
+      "Electrical Permit Application", 
+      "Site Plan Drawing",
+      "Single Line Diagram"
+    ],
+    "requirements": [
+      "Structural analysis for systems >10kW",
+      "Fire setback compliance",
+      "Utility interconnection agreement"
+    ],
+    "typical_timeline_days": 14
+  },
+  {
+    "jurisdiction": "Phoenix",
+    "state": "AZ",
+    "base_fee": 150,
+    "per_kw_fee": 12,
+    "required_forms": [
+      "Residential Solar Permit",
+      "Electrical Application",
+      "Plot Plan"
+    ],
+    "requirements": [
+      "HOA approval if applicable",
+      "NEC compliance verification",
+      "Equipment specification sheets"
+    ],
+    "typical_timeline_days": 10
+  },
+  {
+    "jurisdiction": "Austin", 
+    "state": "TX",
+    "base_fee": 175,
+    "per_kw_fee": 8,
+    "required_forms": [
+      "Building Permit",
+      "Electrical Permit",
+      "Solar Installation Checklist"
+    ],
+    "requirements": [
+      "Austin Energy interconnection",
+      "Structural certification",
+      "Installation contractor license"
+    ],
+    "typical_timeline_days": 12
+  },
+  {
+    "jurisdiction": "Denver",
+    "state": "CO", 
+    "base_fee": 225,
+    "per_kw_fee": 18,
+    "required_forms": [
+      "Building Permit Application",
+      "Electrical Permit",
+      "Solar PV System Application"
+    ],
+    "requirements": [
+      "Snow load calculations",
+      "Grounding system details",
+      "Xcel Energy agreement"
+    ],
+    "typical_timeline_days": 16
+  }
+]

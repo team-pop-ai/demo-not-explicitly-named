@@ -1,0 +1,81 @@
+[
+  {
+    "category": "solar_panels",
+    "items": [
+      {
+        "model": "SunPower Maxeon 6 AC",
+        "wattage": 425,
+        "efficiency": 22.8,
+        "warranty_years": 25,
+        "cost_per_watt": 3.80,
+        "dimensions": "61.3 x 41.2 x 1.6 inches"
+      },
+      {
+        "model": "LG NeON R",
+        "wattage": 380,
+        "efficiency": 22.1,
+        "warranty_years": 25,
+        "cost_per_watt": 3.20,
+        "dimensions": "65.9 x 39.1 x 1.6 inches"
+      },
+      {
+        "model": "REC Alpha Pure",
+        "wattage": 405,
+        "efficiency": 21.7,
+        "warranty_years": 20,
+        "cost_per_watt": 2.95,
+        "dimensions": "67.6 x 39.8 x 1.4 inches"
+      }
+    ]
+  },
+  {
+    "category": "inverters",
+    "items": [
+      {
+        "model": "SolarEdge HD Wave SE7600H",
+        "power_rating": "7.6kW",
+        "efficiency": 99.0,
+        "warranty_years": 12,
+        "cost": 1450,
+        "type": "String Inverter"
+      },
+      {
+        "model": "Enphase IQ8+",
+        "power_rating": "290W",
+        "efficiency": 97.5,
+        "warranty_years": 25,
+        "cost": 165,
+        "type": "Microinverter"
+      },
+      {
+        "model": "SMA Sunny Boy 7.7",
+        "power_rating": "7.7kW", 
+        "efficiency": 98.0,
+        "warranty_years": 10,
+        "cost": 1200,
+        "type": "String Inverter"
+      }
+    ]
+  },
+  {
+    "category": "batteries",
+    "items": [
+      {
+        "model": "Tesla Powerwall 2",
+        "capacity_kwh": 13.5,
+        "power_rating": "5kW continuous",
+        "warranty_years": 10,
+        "cost": 11500,
+        "chemistry": "Lithium-ion"
+      },
+      {
+        "model": "LG Chem RESU10H",
+        "capacity_kwh": 9.8,
+        "power_rating": "5kW continuous",
+        "warranty_years": 10,
+        "cost": 8900,
+        "chemistry": "Lithium-ion"
+      }
+    ]
+  }
+]

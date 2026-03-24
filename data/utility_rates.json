@@ -1,0 +1,50 @@
+[
+  {
+    "utility": "SDG&E",
+    "location": "San Diego, CA",
+    "rate_structure": "Time-of-Use",
+    "rates": {
+      "peak": 0.52,
+      "off_peak": 0.28,
+      "super_off_peak": 0.23
+    },
+    "net_metering": "NEM 3.0",
+    "avg_rate": 0.34
+  },
+  {
+    "utility": "APS",
+    "location": "Phoenix, AZ", 
+    "rate_structure": "Tiered",
+    "rates": {
+      "tier_1": 0.12,
+      "tier_2": 0.14,
+      "tier_3": 0.16
+    },
+    "net_metering": "Standard",
+    "avg_rate": 0.13
+  },
+  {
+    "utility": "Austin Energy",
+    "location": "Austin, TX",
+    "rate_structure": "Tiered Time-of-Use", 
+    "rates": {
+      "summer_peak": 0.14,
+      "summer_off_peak": 0.09,
+      "winter_all": 0.10
+    },
+    "net_metering": "Value of Solar",
+    "avg_rate": 0.11
+  },
+  {
+    "utility": "Xcel Energy",
+    "location": "Denver, CO",
+    "rate_structure": "Time-of-Use",
+    "rates": {
+      "peak": 0.16,
+      "mid_peak": 0.12,
+      "off_peak": 0.09
+    },
+    "net_metering": "Standard",
+    "avg_rate": 0.12
+  }
+]

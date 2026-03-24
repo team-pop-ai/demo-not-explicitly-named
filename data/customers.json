@@ -1,0 +1,107 @@
+[
+  {
+    "id": "cust_001",
+    "name": "Sarah Johnson",
+    "address": "123 Oak Street, San Diego, CA 92101",
+    "contact_info": {
+      "phone": "(619) 555-0123",
+      "email": "sarah.johnson@email.com"
+    },
+    "monthly_usage": 850,
+    "utility_company": "SDG&E",
+    "roof_details": {
+      "size": 2200,
+      "direction": "South",
+      "angle": 30,
+      "material": "Composition Shingle",
+      "age": 8
+    },
+    "project_history": [
+      {
+        "date": "2024-01-15",
+        "status": "Initial Consultation",
+        "description": "Site assessment completed, customer interested in 8kW system"
+      }
+    ]
+  },
+  {
+    "id": "cust_002", 
+    "name": "Michael Chen",
+    "address": "456 Pine Avenue, Phoenix, AZ 85001",
+    "contact_info": {
+      "phone": "(602) 555-0234",
+      "email": "m.chen@email.com"
+    },
+    "monthly_usage": 1200,
+    "utility_company": "APS",
+    "roof_details": {
+      "size": 2800,
+      "direction": "Southwest",
+      "angle": 25,
+      "material": "Tile",
+      "age": 12
+    },
+    "project_history": [
+      {
+        "date": "2024-02-03",
+        "status": "Proposal Sent",
+        "description": "12kW system proposal with Tesla Powerwall option"
+      },
+      {
+        "date": "2024-02-10", 
+        "status": "Contract Signed",
+        "description": "Customer approved 10kW system, installation scheduled"
+      }
+    ]
+  },
+  {
+    "id": "cust_003",
+    "name": "Jennifer Martinez",
+    "address": "789 Maple Drive, Austin, TX 78701",
+    "contact_info": {
+      "phone": "(512) 555-0345",
+      "email": "jen.martinez@email.com"
+    },
+    "monthly_usage": 950,
+    "utility_company": "Austin Energy",
+    "roof_details": {
+      "size": 1900,
+      "direction": "Southeast",
+      "angle": 35,
+      "material": "Metal",
+      "age": 5
+    },
+    "project_history": [
+      {
+        "date": "2024-01-22",
+        "status": "Follow-up Required",
+        "description": "Customer requested financing options for 7kW system"
+      }
+    ]
+  },
+  {
+    "id": "cust_004",
+    "name": "David Thompson",
+    "address": "321 Cedar Lane, Denver, CO 80202",
+    "contact_info": {
+      "phone": "(303) 555-0456",
+      "email": "david.t@email.com"
+    },
+    "monthly_usage": 750,
+    "utility_company": "Xcel Energy",
+    "roof_details": {
+      "size": 2100,
+      "direction": "South",
+      "angle": 40,
+      "material": "Composition Shingle",
+      "age": 15
+    },
+    "project_history": [
+      {
+        "date": "2024-02-15",
+        "status": "Installation Complete",
+        "description": "6kW system installed, awaiting utility interconnection"
+      }
+    ]
+  }
+]

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Solar Operations Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <header>
+            <h1>Solar Operations Dashboard</h1>
+            <nav class="tabs">
+                <button class="tab-btn active" onclick="showTab('proposals')">Generate Proposal</button>
+                <button class="tab-btn" onclick="showTab('customers')">Customer Management</button>
+                <button class="tab-btn" onclick="showTab('permits')">Permit Tools</button>
+            </nav>
+        </header>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <h3>Recent Customers</h3>
+                <div class="customer-search">
+                    <input type="text" id="customerSearch" placeholder="Search customers..." onkeyup="filterCustomers()">
+                </div>
+                <div class="customer-list" id="customerList">
+                    {% for customer in customers %}
+                    <div class="customer-card" onclick="selectCustomer('{{ customer.id }}')">
+                        <h4>{{ customer.name }}</h4>
+                        <p>{{ customer.address }}</p>
+                        <span class="usage">{{ customer.monthly_usage }} kWh/mo</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="content-area">
+                <!-- Proposal Generation Tab -->
+                <div id="proposals" class="tab-content active">
+                    <div class="form-section">
+                        <h2>Generate Solar Proposal</h2>
+                        <form id="proposalForm" onsubmit="generateProposal(event)">
+                            <div class="form-group">
+                                <label>Customer Name:</label>
+                                <input type="text" name="customer_name" id="customerName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Address:</label>
+                                <input type="text" name="address" id="address" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Monthly Usage (kWh):</label>
+                                <input type="number" name="monthly_usage" id="monthlyUsage" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Roof Size (sq ft):</label>
+                                <input type="number" name="roof_size" id="roofSize" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Roof Direction:</label>
+                                <select name="roof_direction" required>
+                                    <option value="South">South</option>
+                                    <option value="Southwest">Southwest</option>
+                                    <option value="Southeast">Southeast</option>
+                                    <option value="East">East</option>
+                                    <option value="West">West</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Shading Conditions:</label>
+                                <select name="shading" required>
+                                    <option value="None">No shading</option>
+                                    <option value="Light">Light shading</option>
+                                    <option value="Moderate">Moderate shading</option>
+                                    <option value="Heavy">Heavy shading</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Budget (optional):</label>
+                                <input type="number" name="budget" placeholder="Enter budget if specified">
+                            </div>
+                            <button type="submit" class="primary-btn">Generate AI Proposal</button>
+                        </form>
+                    </div>
+
+                    <div class="results-section" id="proposalResults">
+                        <div id="loadingState" class="loading hidden">
+                            <div class="spinner"></div>
+                            <p>AI is analyzing requirements and generating your proposal...</p>
+                        </div>
+                        <div id="proposalOutput" class="proposal-output hidden">
+                            <h3>Generated Proposal</h3>
+                            <div id="proposalContent"></div>
+                            <div class="actions">
+                                <button onclick="downloadProposal()" class="primary-btn">Download PDF</button>
+                                <button onclick="emailProposal()" class="secondary-btn">Email to Customer</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customer Management Tab -->
+                <div id="customers" class="tab-content">
+                    <h2>Customer Management</h2>
+                    <div class="customer-details" id="customerDetails">
+                        <p>Select a customer from the sidebar to view details.</p>
+                    </div>
+                </div>
+
+                <!-- Permit Tools Tab -->
+                <div id="permits" class="tab-content">
+                    <h2>Permit Pre-filling Tools</h2>
+                    <form id="permitForm" onsubmit="prefillPermit(event)">
+                        <div class="form-group">
+                            <label>Customer:</label>
+                            <select name="customer_id" id="permitCustomer" required>
+                                <option value="">Select customer...</option>
+                                {% for customer in customers %}
+                                <option value="{{ customer.id }}">{{ customer.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Jurisdiction:</label>
+                            <select name="jurisdiction" required>
+                                <option value="">Select jurisdiction...</option>
+                                <option value="San Diego">San Diego, CA</option>
+                                <option value="Phoenix">Phoenix, AZ</option>
+                                <option value="Austin">Austin, TX</option>
+                                <option value="Denver">Denver, CO</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>System Size (kW):</label>
+                            <input type="number" name="system_size" step="0.1" required>
+                        </div>
+                        <button type="submit" class="primary-btn">AI Pre-fill Permit</button>
+                    </form>
+                    <div id="permitResults" class="hidden">
+                        <h3>Pre-filled Permit Data</h3>
+                        <div id="permitOutput"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Pre-load demo data for immediate demonstration
+        const demoCustomer = {
+            name: "Sarah Johnson",
+            address: "123 Oak Street, San Diego, CA 92101",
+            monthly_usage: 850,
+            roof_size: 2200,
+            roof_direction: "South",
+            shading: "Light"
+        };
+
+        function loadDemoData() {
+            document.getElementById('customerName').value = demoCustomer.name;
+            document.getElementById('address').value = demoCustomer.address;
+            document.getElementById('monthlyUsage').value = demoCustomer.monthly_usage;
+            document.getElementById('roofSize').value = demoCustomer.roof_size;
+        }
+
+        // Load demo data on page load
+        window.onload = function() {
+            loadDemoData();
+        };
+
+        function showTab(tabName) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        async function generateProposal(event) {
+            event.preventDefault();
+            
+            const form = document.getElementById('proposalForm');
+            const formData = new FormData(form);
+            
+            // Show loading state
+            document.getElementById('loadingState').classList.remove('hidden');
+            document.getElementById('proposalOutput').classList.add('hidden');
+            
+            try {
+                const response = await fetch('/generate-proposal', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    document.getElementById('proposalContent').innerHTML = 
+                        `<pre>${result.proposal}</pre>`;
+                    document.getElementById('loadingState').classList.add('hidden');
+                    document.getElementById('proposalOutput').classList.remove('hidden');
+                } else {
+                    throw new Error('Failed to generate proposal');
+                }
+            } catch (error) {
+                document.getElementById('loadingState').classList.add('hidden');
+                alert('Error generating proposal: ' + error.message);
+            }
+        }
+
+        async function prefillPermit(event) {
+            event.preventDefault();
+            
+            const form = document.getElementById('permitForm');
+            const formData = new FormData(form);
+            
+            try {
+                const response = await fetch('/prefill-permit', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    document.getElementById('permitOutput').innerHTML = 
+                        `<pre>${result.prefilled_data}</pre>
+                         <p><strong>Estimated Fee:</strong> $${result.estimated_fee}</p>`;
+                    document.getElementById('permitResults').classList.remove('hidden');
+                }
+            } catch (error) {
+                alert('Error prefilling permit: ' + error.message);
+            }
+        }
+
+        function selectCustomer(customerId) {
+            fetch(`/api/customers/${customerId}`)
+                .then(response => response.json())
+                .then(customer => {
+                    document.getElementById('customerDetails').innerHTML = `
+                        <h3>${customer.name}</h3>
+                        <p><strong>Address:</strong> ${customer.address}</p>
+                        <p><strong>Phone:</strong> ${customer.contact_info.phone}</p>
+                        <p><strong>Email:</strong> ${customer.contact_info.email}</p>
+                        <p><strong>Monthly Usage:</strong> ${customer.monthly_usage} kWh</p>
+                        <p><strong>Roof Details:</strong> ${customer.roof_details.size} sq ft, ${customer.roof_details.direction} facing</p>
+                        <h4>Project History</h4>
+                        <ul>
+                            ${customer.project_history.map(project => 
+                                `<li><strong>${project.date}:</strong> ${project.status} - ${project.description}</li>`
+                            ).join('')}
+                        </ul>
+                    `;
+                    showTab('customers');
+                });
+        }
+
+        function filterCustomers() {
+            const search = document.getElementById('customerSearch').value.toLowerCase();
+            const customers = document.querySelectorAll('.customer-card');
+            
+            customers.forEach(card => {
+                const name = card.querySelector('h4').textContent.toLowerCase();
+                const address = card.querySelector('p').textContent.toLowerCase();
+                
+                if (name.includes(search) || address.includes(search)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function downloadProposal() {
+            alert('PDF download would be implemented here');
+        }
+
+        function emailProposal() {
+            alert('Email functionality would be implemented here');
+        }
+    </script>
+</body>
+</html>
